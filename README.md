@@ -31,19 +31,15 @@ Most productivity tools optimize for capturing everything. SynCatch optimizes fo
 
 ---
 
-## The Icon: Kaappu Kayiru
+## The Icon: Hourglass
 
-When someone in Tamil Nadu takes a vow (*vratham*), they tie a **kaappu kayiru** (காப்புக் கயிறு), a saffron thread, around the wrist. It stays tied to them until the vow is fulfilled.
+SynCatch is built around time: one mission, one clock. The mark is an hourglass.
 
-That is what SynCatch does: **it syncs your goals to you, and helps you achieve them.**
+- **White glass** on an ink tile: the clock you are working against.
+- **Saffron sand** in the top bulb: the hours you still have.
+- **A thin stream and a mound below**: the time you have already put in, caught and accounted for.
 
-The mark is drawn as a single saffron thread:
-
-- **It rises** from the bottom-left, where you start.
-- **It ties one loop**, the kaappu knot: your goal, tied to you.
-- **It climbs on into an arrow**: the goal, achieved.
-
-Behind it is a handwritten list of goals (deep focus, healthy lifestyle, no sugar, only positive, 8 hours of deep sleep, deep work), some ticked off and some still in progress, because a vow is something you live day by day.
+One flat symbol in two colours, so it still reads as an hourglass at 16 px in a taskbar or browser tab.
 
 Sources: [`app-icon.svg`](src-tauri/icons/app-icon.svg) (tile) plus the Android adaptive layers `app-icon-android-background.svg` and `app-icon-android-foreground.svg`.
 
