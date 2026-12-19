@@ -38,7 +38,13 @@ for arg in "$@"; do
 done
 
 cd "${REPO_ROOT}"
-npm exec tauri android build -- --apk --aab --ci "${TAURI_ARGS[@]}"
+# Build the frontend once for both formats. The Play bundle needs all ABIs.
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=s
+export CARGO_PROFILE_RELEASE_STRIP=symbols
+export CARGO_PROFILE_RELEASE_LTO=thin
+config='{"build":{"beforeBuildCommand":"npm run build && python3 scripts/compact-android-assets.py"}}'
+npm exec tauri android build -- --apk --split-per-abi --ci --config "$config" "${TAURI_ARGS[@]}"
+npm exec tauri android build -- --aab --ci --config '{"build":{"beforeBuildCommand":null}}' "${TAURI_ARGS[@]}"
 
 if [[ "${RUN_EMULATOR_TEST}" == "true" ]]; then
   "${SCRIPT_DIR}/test-android-emulator.sh"

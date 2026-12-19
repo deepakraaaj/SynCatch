@@ -37,6 +37,8 @@ android {
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
     }
+    // Compress native code for download. Android extracts it on install.
+    packaging { jniLibs.useLegacyPackaging = true }
     signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
@@ -69,6 +71,7 @@ android {
                 )
             }
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 *fileTree(".") { include("**/*.pro") }
                     .plus(getDefaultProguardFile("proguard-android-optimize.txt"))

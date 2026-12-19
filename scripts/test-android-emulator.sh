@@ -31,7 +31,7 @@ AVD_NAME="${ANDROID_AVD_NAME:-Medium_Phone_API_36.1}"
 AVD_DEVICE="${ANDROID_AVD_DEVICE:-medium_phone}"
 SYSTEM_IMAGE="${ANDROID_SYSTEM_IMAGE:-system-images;android-36.1;google_apis;x86_64}"
 SYSTEM_IMAGE_DIR="${ANDROID_HOME}/${SYSTEM_IMAGE//;/\/}"
-APK_PATH="${1:-${REPO_ROOT}/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk}"
+APK_PATH="${1:-${REPO_ROOT}/src-tauri/gen/android/app/build/outputs/apk/x86_64/release/app-x86_64-release.apk}"
 PACKAGE_NAME="${ANDROID_APP_ID:-com.missioncontrol.desktop}"
 TMP_DIR="${REPO_ROOT}/.tmp"
 EMULATOR_LOG="${TMP_DIR}/android-emulator.log"
@@ -107,7 +107,7 @@ build_apk_if_missing() {
   fi
 
   echo "APK not found at ${APK_PATH}. Building release APK first..."
-  "${SCRIPT_DIR}/build-android-release.sh" --target aarch64
+  "${SCRIPT_DIR}/build-android-release.sh" --target x86_64
 }
 
 launch_emulator() {

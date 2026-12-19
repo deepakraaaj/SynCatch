@@ -4,8 +4,8 @@ How to ship a new version. Releases are fully automated by GitHub Actions — **
 
 - Workflow: [`.github/workflows/release.yml`](../.github/workflows/release.yml)
 - Trigger: any tag matching `v*` (e.g. `v0.5.1`)
-- Builds: **Ubuntu `.deb`**, **Windows `.exe` (NSIS)**, **Android `.apk`** (universal)
-- Publishes: a GitHub Release with auto-generated notes and all three artifacts attached
+- Builds: **Ubuntu `.deb`**, **Windows `.exe` (NSIS)**, **Android `.apk`** (per architecture) and universal `.aab`
+- Publishes: a GitHub Release with auto-generated notes and all platform artifacts attached
 
 ---
 

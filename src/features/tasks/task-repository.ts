@@ -92,10 +92,10 @@ class BrowserTaskRepository implements TaskRepository {
 }
 
 const TASK_INSERT_SQL = `INSERT INTO tasks (
-  id, mission_id, parent_task_id, title, outcome, next_action, notes, completion_note,
+  id, mission_id, parent_task_id, title, raw_input, outcome, next_action, notes, completion_note,
   status, priority, lane, energy, estimated_minutes,
   due_date, scheduled_for, tags_json, assignee_ids_json, completed_at, created_at, updated_at
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
 function taskInsertParams(task: Task) {
   return [
@@ -103,6 +103,7 @@ function taskInsertParams(task: Task) {
     task.mission_id,
     task.parent_task_id,
     task.title,
+    task.title, // Legacy SQLite raw_input is required.
     task.outcome,
     task.next_action,
     task.notes,

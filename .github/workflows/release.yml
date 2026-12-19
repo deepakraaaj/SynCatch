@@ -82,6 +82,10 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Install Android asset optimizer
+        if: matrix.name == 'android-apk'
+        run: python3 -m pip install 'Pillow>=10'
+
       - name: Setup Android NDK
         if: matrix.name == 'android-apk'
         run: |

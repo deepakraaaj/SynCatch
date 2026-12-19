@@ -171,16 +171,17 @@ class SyncEngine {
           database: 'sqlite:mission-control.db',
           query: `
             INSERT OR REPLACE INTO tasks (
-              id, mission_id, parent_task_id, title, outcome, next_action, notes, completion_note,
+              id, mission_id, parent_task_id, title, raw_input, outcome, next_action, notes, completion_note,
               status, priority, lane, energy, estimated_minutes, due_date,
               scheduled_for, tags_json, assignee_ids_json, completed_at, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           `,
           values: [
             payload.id,
             payload.mission_id,
             payload.parent_task_id,
             payload.title,
+            payload.title, // Legacy SQLite raw_input is required.
             payload.outcome,
             payload.next_action,
             payload.notes,

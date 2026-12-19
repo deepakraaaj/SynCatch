@@ -35,6 +35,17 @@ This sets:
 
 ## Local Android release build
 
+Install Python 3 and Pillow (`python3 -m pip install 'Pillow>=10'` in a virtual environment).
+The release script builds a separate APK for each CPU architecture and a single
+Play Store bundle. Choose **app-arm64-release.apk** for most modern phones,
+**app-arm-release.apk** for 32-bit ARM devices, or the matching x86 APK for an emulator.
+For an ARM64-only local build, append `--target aarch64` to the command below.
+
+Android builds resize the generated mascot sheets to 144 pixels per frame and
+omit the standalone OCR binary when the worker already embeds it. All characters
+and offline OCR remain bundled. Android extracts compressed libraries on install,
+so installed size can exceed download size.
+
 ```bash
 ./scripts/build-android-release.sh
 ```
