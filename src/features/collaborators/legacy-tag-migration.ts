@@ -1,5 +1,4 @@
 import type { Task } from '../tasks/task-types';
-import { useCollaboratorStore } from './collaborator-store';
 
 const MIGRATED_KEY = 'missioncontrol-assignee-tags-migrated';
 
@@ -48,6 +47,7 @@ export async function migrateLegacyAssigneeTags(
 
     // Make sure every assignee we found exists in the roster.
     if (discoveredIds.size > 0) {
+      const { useCollaboratorStore } = await import('./collaborator-store');
       const add = useCollaboratorStore.getState().addCollaborator;
       for (const userId of discoveredIds) {
         await add({ user_id: userId });

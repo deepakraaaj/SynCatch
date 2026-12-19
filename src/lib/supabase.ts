@@ -1,4 +1,4 @@
-import { getSupabaseClient } from './auth';
+import { getCachedSession, getSupabaseClient } from './auth';
 import { isSupabaseLockInterruption } from './supabase-lock';
 import type { Task } from '../features/tasks/task-types';
 import type { Mission } from '../features/missions/mission-types';
@@ -7,10 +7,26 @@ import type { WorkSession } from '../features/sessions/session-types';
 import type { Collaborator } from '../features/collaborators/collaborator-types';
 import { hydrateCollaboratorRecord } from '../features/collaborators/collaborator-helpers';
 
-export async function getSupabaseUser() {
+async function verifyUser() {
   const client = getSupabaseClient();
   const { data } = await client.auth.getUser();
   return data.user;
+}
+
+// Startup stores request the same identity concurrently. Share only the
+// pending verification, never a completed result or a different session.
+const pendingUsers = new Map<string, ReturnType<typeof verifyUser>>();
+
+export async function getSupabaseUser() {
+  const token = getCachedSession()?.access_token;
+  if (!token) return verifyUser();
+
+  const pending = pendingUsers.get(token);
+  if (pending) return pending;
+
+  const request = verifyUser().finally(() => pendingUsers.delete(token));
+  pendingUsers.set(token, request);
+  return request;
 }
 
 export async function getUserId(): Promise<string> {

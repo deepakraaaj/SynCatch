@@ -2227,7 +2227,6 @@ export function MainApp() {
   const toggleSidebarPinnedApp = useSettingsStore((state) => state.toggleSidebarPinnedApp);
   const tasks = useTaskStore((state) => state.tasks);
   const tasksHydrated = useTaskStore((state) => state.hydrated);
-  const tasksLoading = useTaskStore((state) => state.loading);
   const selectedTaskId = useTaskStore((state) => state.selectedTaskId);
   const selectTask = useTaskStore((state) => state.selectTask);
   const createTask = useTaskStore((state) => state.createTask);
@@ -2238,7 +2237,6 @@ export function MainApp() {
   const createMission = useMissionStore((state) => state.createMission);
   const saveMission = useMissionStore((state) => state.saveMission);
   const setMissionStatus = useMissionStore((state) => state.setMissionStatus);
-  const hydrateMissions = useMissionStore((state) => state.hydrate);
 
   const currentMissionId = useFocusStore((state) => state.currentMissionId);
   const setCurrentMission = useFocusStore((state) => state.setCurrentMission);
@@ -2842,10 +2840,6 @@ export function MainApp() {
       window.removeEventListener('keydown', handleEscape);
     };
   }, [activeView, previousViewBeforeApps]);
-
-  useEffect(() => {
-    void hydrateMissions();
-  }, [hydrateMissions]);
 
   const viewCopy = getViewCopy(activeView);
   const detailTask = detailTaskId ? tasks.find((t) => t.id === detailTaskId) ?? null : null;
@@ -4801,7 +4795,7 @@ export function MainApp() {
     );
   }
 
-  if (!tasksHydrated || !sessionsHydrated || tasksLoading) {
+  if (!tasksHydrated || !sessionsHydrated) {
     // Must NOT auto-dismiss: this gate depends on async hydration (slow over Supabase
     // after login). A self-dismissing loader would render null → blank screen.
     return <AnimatedLoading />;

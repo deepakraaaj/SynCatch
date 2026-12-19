@@ -1,3 +1,4 @@
+import { useAuthStore } from './features/auth/auth-store';
 import ReactDOM from 'react-dom/client';
 import { initSupabaseAuth, watchAuthChanges } from './lib/auth';
 import { MainAppWithAuth } from './app/main/MainAppWithAuth';
@@ -16,6 +17,8 @@ async function bootstrap() {
     console.error('Failed to initialize auth:', error);
   }
 
+  // Start session restoration before React mounts the loading screen.
+  void useAuthStore.getState().hydrate();
   ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <><MainAppWithAuth /><NativeDialogHost /></>,
   );

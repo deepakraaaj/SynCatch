@@ -1,3 +1,4 @@
+import { migrateLegacyAssigneeTags } from '../collaborators/legacy-tag-migration';
 import { create } from 'zustand';
 import { emitAppEvent, TASKS_CHANGED_EVENT } from '../../lib/tauri';
 import { deriveStatusFromLane, sortTasks } from './task-helpers';
@@ -42,7 +43,6 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
       let tasks = sortTasks(await repository.listTasks());
 
       // One-time lift of legacy assignee tags into the first-class assignee_ids field.
-      const { migrateLegacyAssigneeTags } = await import('../collaborators/legacy-tag-migration');
       const migrated = await migrateLegacyAssigneeTags(tasks, (task) => repository.updateTask(task));
       if (migrated) {
         tasks = sortTasks(await repository.listTasks());
